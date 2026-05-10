@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国国有企业职场生存指南</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+  :root {
+    --red: #C0392B;
+    --red-light: #E74C3C;
+    --red-pale: #FDEEEC;
+    --gold: #B8860B;
+    --gold-light: #F0C040;
+    --gold-pale: #FEF9E7;
+    --ink: #1a1a1a;
+    --ink-mid: #444;
+    --ink-light: #777;
+    --paper: #FAFAF8;
+    --paper-warm: #F5F0E8;
+    --border: #D5C8B8;
+    --border-light: #E8E0D5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: white;
+    padding: 56px 40px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(192,57,43,0.06) 60px,
+      rgba(192,57,43,0.06) 61px
+    );
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+    font-size: clamp(26px, 5vw, 42px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 1px;
+    max-width: 500px;
+    margin: 0 auto 28px;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-meta span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.5px;
+  }
+  .hero-meta strong {
+    color: var(--gold-light);
+  }
+
+  /* NAV TOC */
+  .toc-bar {
+    background: var(--paper-warm);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-bar::-webkit-scrollbar { display: none; }
+  .toc-bar a {
+    display: block;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: var(--ink-light);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .toc-bar a:hover { color: var(--red); border-bottom-color: var(--red); }
+
+  /* LAYOUT */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-top: 56px;
+    padding-top: 56px;
+    border-top: 1px solid var(--border-light);
+  }
+  .section:first-of-type { border-top: none; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .section-num {
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 2px;
+    font-weight: 500;
+    min-width: 32px;
+  }
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 1px;
+  }
+
+  /* PROSE */
+  p { color: var(--ink-mid); margin-bottom: 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* CALLOUT */
+  .callout {
+    border-left: 3px solid var(--red);
+    background: var(--red-pale);
+    padding: 14px 18px;
+    margin: 20px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .callout.gold {
+    border-left-color: var(--gold);
+    background: var(--gold-pale);
+  }
+  .callout-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+  .callout.gold .callout-label { color: var(--gold); }
+  .callout p { color: var(--ink-mid); font-size: 14px; margin: 0; }
+
+  /* CARD GRID */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .card {
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .card-icon {
+    font-size: 20px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .card h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+  .card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-light);
+    margin: 0;
+  }
+  .card.red { border-left: 3px solid var(--red-light); }
+  .card.gold { border-left: 3px solid var(--gold-light); }
+  .card.dark { border-left: 3px solid #555; }
+
+  /* TABLE */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th {
+    background: var(--ink);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--ink-mid);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: var(--paper-warm); }
+  tr:last-child td { border-bottom: none; }
+
+  /* RULE LIST */
+  .rule-list {
+    list-style: none;
+    margin: 16px 0;
+  }
+  .rule-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 14px;
+    color: var(--ink-mid);
+  }
+  .rule-list li:last-child { border-bottom: none; }
+  .rule-num {
+    min-width: 24px;
+    height: 24px;
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    top: 1px;
+  }
+
+  /* MYTH vs REALITY */
+  .myth-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  @media (max-width: 600px) { .myth-grid { grid-template-columns: 1fr; } }
+  .myth-box {
+    padding: 16px 18px;
+    border-radius: 8px;
+  }
+  .myth-box.myth {
+    background: #F8F0F0;
+    border: 1px solid #EECACA;
+  }
+  .myth-box.reality {
+    background: #F0F5F0;
+    border: 1px solid #BED4BE;
+  }
+  .myth-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .myth-box.myth .myth-label { color: #A03030; }
+  .myth-box.reality .myth-label { color: #306030; }
+  .myth-box p { font-size: 13.5px; margin: 0; line-height: 1.6; }
+  .myth-box.myth p { color: #6B3030; }
+  .myth-box.reality p { color: #306030; }
+
+  /* PHASE TIMELINE */
+  .timeline {
+    position: relative;
+    margin: 20px 0 0;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -28px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  .tl-phase {
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .tl-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .tl-desc {
+    font-size: 13.5px;
+    color: var(--ink-light);
+    line-height: 1.65;
+  }
+
+  /* QUOTE */
+  .quote-block {
+    border-left: 4px solid var(--gold-light);
+    padding: 12px 20px;
+    margin: 24px 0;
+    background: var(--gold-pale);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-block p {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--gold);
+    margin: 0;
+    line-height: 1.7;
+  }
+  .quote-src {
+    font-size: 12px;
+    color: var(--ink-light);
+    margin-top: 6px;
+    font-style: normal;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 32px 40px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+  .badge.warn { background: #FEF3CD; color: #856404; }
+  .badge.info { background: #D1ECF1; color: #0C5460; }
+  .badge.key  { background: #D4EDDA; color: #155724; }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 24px 0 10px;
+    letter-spacing: 0.3px;
+  }
+
+  @media (max-width: 600px) {
+    .toc-bar { padding: 0 16px; }
+    .container { padding: 0 16px 60px; }
+    .hero { padding: 40px 20px 36px; }
+    .card-grid { grid-template-columns: 1fr; }
+    th, td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">深度研究报告</div>
+  <h1>中国国有企业<br>职场生存指南</h1>
+  <p class="hero-sub">体制内生存的底层逻辑、晋升密码与长期策略</p>
+  <div class="hero-meta">
+    <span>版本 <strong>2025</strong></span>
+    <span>覆盖 <strong>央企·地方国企·金融国资</strong></span>
+    <span>内容 <strong>六大核心模块</strong></span>
+  </div>
+</div>
+
+<!-- TOC -->
+<nav class="toc-bar">
+  <a href="#s1">一、理解国企生态</a>
+  <a href="#s2">二、入职与定位</a>
+  <a href="#s3">三、人际关系</a>
+  <a href="#s4">四、晋升路径</a>
+  <a href="#s5">五、党建与政治</a>
+  <a href="#s6">六、长期策略</a>
+</nav>
+
+<div class="container">
+
+<!-- ===== S1 ===== -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">理解国有企业的生态逻辑</h2>
+  </div>
+
+  <p>进入国企之前，必须先理解它与私企、外企的本质差异。国企并非单纯的商业机构——它同时承担<strong>政治职能、社会职能与经济职能</strong>，三者之间存在固有的优先级排序。不理解这一点，就无法看懂国企内部的行为逻辑。</p>
+
+  <div class="callout">
+    <div class="callout-label">核心认知</div>
+    <p>国企的晋升逻辑不是"谁创造了最多利润"，而是"谁最能代表上级意志、承担政治责任、维护稳定大局"。能力是入场券，政治忠诚是登天梯。</p>
+  </div>
+
+  <h3>国企的三重属性</h3>
+  <div class="card-grid">
+    <div class="card red">
+      <span class="card-icon">🏛️</span>
+      <h4>政治属性（第一优先级）</h4>
+      <p>党委领导嵌入公司治理，"党管干部"原则主导人事决策，领导人员须"对党忠诚"。重大决策需党委前置研究。</p>
+    </div>
+    <div class="card dark">
+      <span class="card-icon">🏙️</span>
+      <h4>社会属性（第二优先级）</h4>
+      <p>承担就业稳定、区域发展、民生保障等任务。部分亏损业务因社会职能而持续运营，不以纯商业逻辑评价。</p>
+    </div>
+    <div class="card gold">
+      <span class="card-icon">💼</span>
+      <h4>经济属性（第三优先级）</h4>
+      <p>以实现国有资产保值增值为目标，但利润考核往往排在政治合规与社会稳定之后。</p>
+    </div>
+  </div>
+
+  <h3>央企 vs 地方国企的差异</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>维度</th><th>央企（国务院国资委监管）</th><th>地方国企（省市国资委监管）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>薪资水平</td><td>相对较高，但近年高管薪酬收紧</td><td>差异极大，东部沿海明显高于中西部</td></tr>
+        <tr><td>晋升规范性</td><td>较为制度化，任期制+契约化管理推进</td><td>人情色彩更浓，地方关系网络影响大</td></tr>
+        <tr><td>政治压力</td><td>直接对接中央政策，政治敏感度高</td><td>须同时应对地方党政关系，复杂度高</td></tr>
+        <tr><td>改革节奏</td><td>三项制度改革推进相对有力</td><td>各地执行参差不齐</td></tr>
+        <tr><td>稳定性</td><td>极高，用工保障最强</td><td>高，但财政困难地区有裁员风险</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout gold">
+    <div class="callout-label">当前形势（2025）</div>
+    <p>受经济下行影响，部分国企宣布5%—10%薪酬降幅。国家于2023年启动《国有企业改革深化提升行动方案（2023—2025年）》，三项制度改革（劳动、人事、分配）继续深化，"能增能减"的市场化薪酬机制正在推进。职场人需关注自身企业的改革动向。</p>
+  </div>
+</div>
+
+<!-- ===== S2 ===== -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">入职定位：选对赛道比努力更重要</h2>
+  </div>
+
+  <p>进入国企的头一两年，是建立基本认知和初始定位的关键窗口。很多人在这一阶段犯的最大错误，是用私企逻辑来评估国企生态——结果要么失望离职，要么因误判形势错过积累的机会。</p>
+
+  <h3>四种可行的生存路线</h3>
+  <div class="card-grid">
+    <div class="card red">
+      <h4>🔧 技术专家路线</h4>
+      <p>依靠专业资质（职称、证书）和不可替代的技术能力立足。走到顶端是"首席专家"或"技术委员会成员"，虽不具行政权力，但饭碗极稳。</p>
+    </div>
+    <div class="card red">
+      <h4>✍️ 材料/综合岗路线</h4>
+      <p>公文写作能力强者，是领导最依赖的"笔杆子"。材料写得好，才有机会进入领导视野，进而走向管理岗。是无背景者跃升的最常见路径。</p>
+    </div>
+    <div class="card dark">
+      <h4>🤝 人际关系路线</h4>
+      <p>依靠软实力和人情世故在组织内纵横捭阖。需要高情商、长线布局，能"上下兼顾"。风险是一旦靠山倒塌，自身处境岌岌可危。</p>
+    </div>
+    <div class="card gold">
+      <h4>🌟 复合型路线（最优）</h4>
+      <p>技术能力+材料能力+适度的人际经营三者兼备。入职1—3年先以业务能力取得基础信任，再逐步经营关系网络。</p>
+    </div>
+  </div>
+
+  <h3>选对部门，事半功倍</h3>
+  <p>在国企内部，部门的战略地位直接影响个人的成长速度和晋升机会。进入"冷板凳部门"，领导几乎没有机会认识你；进入核心业务部门，则可能事倍功半但曝光度极高。</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>部门类型</th><th>特点</th><th>适合人群</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>核心业务/赚钱部门</td><td>大领导高度关注，晋升快，压力大</td><td>有背景或能力极强者</td></tr>
+        <tr><td>综合/党政办公室</td><td>直接服务领导，曝光度最高，材料要求极高</td><td>文字能力强、政治敏感度高者</td></tr>
+        <tr><td>人力资源部</td><td>掌握干部考核信息，横向关系广，可结识各层级领导</td><td>有长期规划、善于经营关系者</td></tr>
+        <tr><td>财务/审计部</td><td>专业壁垒高，职称通道清晰，走技术路线安全</td><td>专业能力强、不擅人际者</td></tr>
+        <tr><td>边缘职能部门</td><td>压力小，稳定，但晋升天花板极低</td><td>只求稳定、不求晋升者</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>入职前三年的时间轴</h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-phase">第1—6个月</div>
+      <div class="tl-title">观察与适应期</div>
+      <div class="tl-desc">不发表意见，不站队，不传话。把精力放在观察权力结构、摸清"潜规则"和建立基础信任上。做事情细致，不出错，比表现亮眼更重要。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">第6—18个月</div>
+      <div class="tl-title">建立基础信任期</div>
+      <div class="tl-desc">通过高质量完成交办任务，取得直接上级的认可。在专业领域展示不可替代性。同时开始拓展横向关系网络，让更多人知道你的存在。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">第18—36个月</div>
+      <div class="tl-title">布局与积累期</div>
+      <div class="tl-desc">积极争取参与跨部门项目、重要调研或临时党支部等活动，在更广范围内建立存在感。评估是否需要入党，是否要转向更核心的岗位。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">第36个月后</div>
+      <div class="tl-title">定方向、谋晋升期</div>
+      <div class="tl-desc">明确自己的发展路径（技术、管理或综合），有意识地向拟晋升方向积累资质（职称、党员身份、管理岗经历等），并开始有针对性地经营关键关系。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== S3 ===== -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">人际关系：体制内最重要的软实力</h2>
+  </div>
+
+  <div class="quote-block">
+    <p>"能力决定了你的下限，而人际关系决定了你的上限。"</p>
+    <div class="quote-src">——国企从业者17年经验总结</div>
+  </div>
+
+  <p>在国企，人际关系不是锦上添花，而是核心生产力。这并不意味着要溜须拍马——而是要理解：组织是由人构成的，信任是一种需要主动投入来建立的资产。</p>
+
+  <h3>理解权力结构的"明线"与"暗线"</h3>
+  <p>组织架构图呈现的是"明线"——谁向谁汇报。但实际决策影响力的流动路径是"暗线"，往往与组织架构并不完全吻合。真正聪明的职场人，会同时看清两条线。</p>
+
+  <div class="callout">
+    <div class="callout-label">关键原则</div>
+    <p>不要只维护直接上级关系。要构建"超越汇报关系"的纵向共生网络，同时广泛经营横向的同事关系、向下的团队关系，以及与平行部门负责人的交流渠道。</p>
+  </div>
+
+  <h3>与领导互动的实用法则</h3>
+  <ul class="rule-list">
+    <li><span class="rule-num">1</span>听懂"言外之意"——领导说话往往留余地，要能从模糊的指示中提炼出真实意图，甚至能在领导开口之前把事情办好。</li>
+    <li><span class="rule-num">2</span>让领导"看见你"——主动汇报工作进展，而非等领导来问。让领导在关键节点感知到你的存在与价值。</li>
+    <li><span class="rule-num">3</span>让领导"省心"——遇事不把问题直接抛给领导，而是带着至少一个解决方案来请示。</li>
+    <li><span class="rule-num">4</span>让领导"有面子"——在汇报场合、对外会议中，给领导充分的表达空间，不抢风头，重要成果要让领导沾光。</li>
+    <li><span class="rule-num">5</span>管住嘴——不评论领导私事，不传播内部八卦，不在背后议论人事变动，这是最基础的职场保命法则。</li>
+  </ul>
+
+  <h3>常见误区：神话 vs 现实</h3>
+  <div class="myth-grid">
+    <div class="myth-box myth">
+      <div class="myth-label">❌ 常见误区</div>
+      <p>只要业绩突出，晋升自然水到渠成。</p>
+    </div>
+    <div class="myth-box reality">
+      <div class="myth-label">✅ 实际规律</div>
+      <p>业绩是必要条件，但不充分。没有领导认可和关系基础，业绩只是一份被遗忘的报表。</p>
+    </div>
+    <div class="myth-box myth">
+      <div class="myth-label">❌ 常见误区</div>
+      <p>在国企，"关系户"才能上位，努力没用。</p>
+    </div>
+    <div class="myth-box reality">
+      <div class="myth-label">✅ 实际规律</div>
+      <p>关系户优先，但优秀的无背景者同样有机会——前提是业务能力过硬，且善于在正确的节点展示价值。</p>
+    </div>
+    <div class="myth-box myth">
+      <div class="myth-label">❌ 常见误区</div>
+      <p>被领导夸奖是好事，说明自己被认可了。</p>
+    </div>
+    <div class="myth-box reality">
+      <div class="myth-label">✅ 实际规律</div>
+      <p>口头表扬有时是代替实质激励的手段。真正的认可体现在被委以重要任务、进入后备名单或获得具体的职位机会。</p>
+    </div>
+    <div class="myth-box myth">
+      <div class="myth-label">❌ 常见误区</div>
+      <p>凭良心做事，自然会有人欣赏。</p>
+    </div>
+    <div class="myth-box reality">
+      <div class="myth-label">✅ 实际规律</div>
+      <p>在国企，好人是可以被忽视的。做好人的同时，要有让自己的价值被"看见"的能力。</p>
+    </div>
+  </div>
+
+  <h3>同事关系的三个原则</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>广结善缘，不树强敌</h4>
+      <p>国企人员流动性低，今天的同级可能是明天的上级。能不得罪的人，不要得罪；已成为对手的人，要以礼相待。</p>
+    </div>
+    <div class="card">
+      <h4>选择性分享，不随意站队</h4>
+      <p>在领导权力格局不明朗时，不要急于表态支持某一派系。沉默是金，观察清楚再行动。</p>
+    </div>
+    <div class="card">
+      <h4>主动帮助，建立人情账</h4>
+      <p>在力所能及的范围内帮助同事，建立正向的人情积累。体制内的人情是有价值的长期资产。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== S4 ===== -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">晋升路径：读懂规则，走对路线</h2>
+  </div>
+
+  <p>国企的晋升机制同时受到"行政化"与"市场化"的双重驱动。2023年以来，"三项制度改革"（劳动用工制度、人事管理制度、收入分配制度）持续推进，任期制与契约化管理逐步扩大范围——但执行深度因企业而异，许多传统惯例仍然在发挥作用。</p>
+
+  <div class="callout">
+    <div class="callout-label">晋升核心公式</div>
+    <p>晋升 = 基础能力（入场券）× 关键时机（领导更迭/新项目/重大任务）× 政治正确性（党员身份/政治表态）× 关系网络（知晓并支持你的人）</p>
+  </div>
+
+  <h3>晋升的显性条件与隐性条件</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>类别</th><th>具体内容</th><th>重要程度</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>学历要求</td><td>本科及以上（央企管理岗多要求硕士）</td><td>★★★★☆</td></tr>
+        <tr><td>党员身份</td><td>晋升管理岗的重要加分项，部分岗位硬性要求</td><td>★★★★★</td></tr>
+        <tr><td>年龄要求</td><td>各级别有隐性年龄门槛，错过窗口期难补救</td><td>★★★★☆</td></tr>
+        <tr><td>任职年限</td><td>本级别最低年限（通常2—3年），不可跨越</td><td>★★★★☆</td></tr>
+        <tr><td>职称/资质</td><td>技术路线必备，综合管理岗亦是加分项</td><td>★★★☆☆</td></tr>
+        <tr><td>领导认可</td><td>决策者对候选人的印象与偏好</td><td>★★★★★</td></tr>
+        <tr><td>业绩考核</td><td>中央企业有硬性要求，地方国企弹性较大</td><td>★★★★☆</td></tr>
+        <tr><td>政治表现</td><td>党建参与、政治学习态度、对重大决策的态度</td><td>★★★★★</td></tr>
+        <tr><td>同乡/校友关系</td><td>学术研究证实其对省属国企高管晋升有显著影响</td><td>★★★☆☆</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>两条主线路径对比</h3>
+  <div class="card-grid">
+    <div class="card red">
+      <h4>管理岗路径</h4>
+      <p><strong>普通员工 → 班组长/主管 → 部门副职 → 部门正职 → 分管领导 → 高管</strong></p>
+      <p style="margin-top:10px">优先级：政治忠诚 > 人际关系 > 业务能力。需党员身份，需懂"管人"，需让上级放心。</p>
+    </div>
+    <div class="card gold">
+      <h4>技术专家路径</h4>
+      <p><strong>初级工程师 → 工程师 → 高级工程师 → 首席专家/技术委员</strong></p>
+      <p style="margin-top:10px">优先级：专业能力 > 职称证书 > 人际关系。相对去政治化，稳定性高，但上限也低于管理岗。</p>
+    </div>
+  </div>
+
+  <h3>关键节点：抓住机会窗口</h3>
+  <p>在国企，机会往往不是主动创造的，而是被动等来的——但等来了以后，有没有能力接住，才是关键。以下几个节点是最容易跃升的时机：</p>
+  <ul class="rule-list">
+    <li><span class="rule-num">①</span><strong>领导更迭</strong>——新领导上任时，最需要熟悉情况的"自己人"。能在这一阶段快速建立信任的人，往往会获得优先提拔。</li>
+    <li><span class="rule-num">②</span><strong>重大项目/攻坚任务</strong>——临时党支部、重点工程、党员突击队等，是在关键时刻展示能力、建立声誉的绝佳舞台。</li>
+    <li><span class="rule-num">③</span><strong>跨部门轮岗/调研</strong>——能接触到不同层级领导、拓展人脉网络，同时积累全局视野，为管理岗做铺垫。</li>
+    <li><span class="rule-num">④</span><strong>上级公司关注</strong>——让上级公司的人知道你，比只让本单位的人知道你更有价值。主动参与有上级领导出席的会议和汇报。</li>
+  </ul>
+
+  <div class="callout">
+    <div class="callout-label">注意事项</div>
+    <p>国企晋升有明确的年龄窗口期（如35岁前晋正科级，40岁前晋副处级）。错过窗口期的影响往往是永久性的，因此要在窗口期来临之前提前布局，不要等到"差一点"才开始行动。</p>
+  </div>
+</div>
+
+<!-- ===== S5 ===== -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">党建与政治：国企生存的必修课</h2>
+  </div>
+
+  <p>习近平总书记明确指出，"坚持党的领导、加强党的建设，是我国国有企业的光荣传统，是国有企业的'根'和'魂'"。这不是官方套话——它是理解国企一切运作逻辑的底层框架。</p>
+
+  <div class="callout">
+    <div class="callout-label">最关键的认知</div>
+    <p>党建不是可以"表面应付"的形式主义——它是真实的考核维度。你对党建活动的参与态度、政治学习的积极性、在重大政治节点的表现，都在影响领导对你的综合评价。</p>
+  </div>
+
+  <h3>国企党建的核心机制（需了解）</h3>
+  <div class="card-grid">
+    <div class="card red">
+      <h4>"三会一课"</h4>
+      <p>党支部委员会会议、党员大会、党小组会议，以及党课。这是基层党组织最基础的组织生活制度，党员须定期参加。</p>
+    </div>
+    <div class="card red">
+      <h4>"三重一大"</h4>
+      <p>重大决策、重要人事任免、重大项目安排、大额资金使用须经党委前置研究。理解这一机制，是看懂决策流程的关键。</p>
+    </div>
+    <div class="card red">
+      <h4>"第一议题"制度</h4>
+      <p>每次党委会须优先学习习近平总书记重要讲话。你对最新政治学习内容的熟悉程度，是展示政治素养的机会。</p>
+    </div>
+    <div class="card dark">
+      <h4>党员发展与管理</h4>
+      <p>国企积极从青年人才、高知群体、产业工人中发展党员。入党是晋升管理岗的重要加分项，部分岗位为实质性要求。</p>
+    </div>
+  </div>
+
+  <h3>关于是否入党</h3>
+  <p>这是很多国企员工面临的现实选择。以下是客观的考量框架：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>考量维度</th><th>入党的影响</th></tr></thead>
+      <tbody>
+        <tr><td>晋升管理岗</td><td>重要加分项，部分岗位须为党员，否则资格审查即被过滤</td></tr>
+        <tr><td>参与党委会讨论</td><td>党员有机会参与重要会议，增加对核心信息的接触机会</td></tr>
+        <tr><td>领导印象</td><td>积极向党组织靠拢，通常被领导视为"政治可靠"的信号</td></tr>
+        <tr><td>日常约束</td><td>须参加组织生活，受党纪约束，行为规范要求更高</td></tr>
+        <tr><td>廉洁风险</td><td>党员违规处分比非党员更重，需格外注意廉洁自律</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>政治表现的日常实践</h3>
+  <ul class="rule-list">
+    <li><span class="rule-num">✓</span>认真参加政治学习，做好笔记，在需要表态时能有条理地发言</li>
+    <li><span class="rule-num">✓</span>积极参与党建主题活动（主题党日、党史学习、志愿服务等）</li>
+    <li><span class="rule-num">✓</span>在重大政治节点（党代会、重要政策发布）表现出高度的政治敏感性</li>
+    <li><span class="rule-num">✓</span>在社交媒体上保持谨慎，不发表政治敏感内容</li>
+    <li><span class="rule-num">✓</span>理解并尊重"党委前置研究"的决策机制，不绕开政治流程推动业务</li>
+  </ul>
+</div>
+
+<!-- ===== S6 ===== -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">长期策略：如何在国企持续生存与发展</h2>
+  </div>
+
+  <p>国企的生存逻辑，与其说是"赢的游戏"，不如说是"不被淘汰的游戏"。理解这一点，就理解了为什么很多国企高手的核心能力是"不犯错"而非"表现亮眼"。</p>
+
+  <div class="quote-block">
+    <p>"职场里生存，不是看你能做到多好，而是看你能活多久。"</p>
+    <div class="quote-src">——资深国企职场人总结</div>
+  </div>
+
+  <h3>长期生存的七个核心原则</h3>
+  <ul class="rule-list">
+    <li><span class="rule-num">1</span><strong>做长期主义者</strong>——国企里的信任是慢慢积累的，急功近利者往往自毁前程。与上级和同事建立长期合作关系，机会终会来。</li>
+    <li><span class="rule-num">2</span><strong>保留不可替代性</strong>——无论走技术路线还是管理路线，都要始终拥有至少一项让他人离不开的能力或资源，这是最根本的安全感来源。</li>
+    <li><span class="rule-num">3</span><strong>不打无把握的仗</strong>——在国企表达不同意见、推进创新举措，要在已有足够支持的情况下行动，而非孤军奋战。"徐庶式干部"（不干活、不犯错、不发言）虽然饱受批评，但也说明激进者的命运往往更糟。</li>
+    <li><span class="rule-num">4</span><strong>建立跨层级的能见度</strong>——不要把关系只局限于直属上级。让上级的上级、平行部门的负责人都知道你的存在，是抵御单一靠山风险的最好方式。</li>
+    <li><span class="rule-num">5</span><strong>管理好政治风险</strong>——廉洁自律，不触碰灰色地带；在派系斗争中保持中立或审时度势；不说不该说的话，不做不该做的事。</li>
+    <li><span class="rule-num">6</span><strong>持续投资于硬实力</strong>——职称、资质证书、学历提升，是即便关系网络崩塌也能护身的资产。2025年国家对国企技能人才薪酬激励持续强化，专业能力的市场价值在上升。</li>
+    <li><span class="rule-num">7</span><strong>管理好职场心态</strong>——国企的节奏往往不由个人掌控，认清自己能控制的和不能控制的，在可控范围内做到最好，在不可控的领域保持平和。</li>
+  </ul>
+
+  <h3>什么时候应该考虑离开？</h3>
+  <div class="card-grid">
+    <div class="card red">
+      <h4>危险信号</h4>
+      <p>被边缘化超过12个月 / 靠山倒台且无其他关系网络 / 所在部门被整体裁撤重组 / 连续绩效末位</p>
+    </div>
+    <div class="card dark">
+      <h4>中性信号</h4>
+      <p>薪酬长期停滞 / 晋升通道被堵死 / 单位经营持续亏损 / 改革导致岗位调整</p>
+    </div>
+    <div class="card gold">
+      <h4>留下的理由</h4>
+      <p>五险一金福利齐全 / 有明确的晋升机会在望 / 建立了稳定的关系网络 / 进入了核心团队</p>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <div class="callout-label">给新人的最终建议</div>
+    <p>进国企，先放下"凭能力说话"的幻觉，认真理解这个组织的运作逻辑；再用能力建立基础信任，用人情世故经营关系网络，用政治表现换取晋升机会。三者缺一不可。能在国企长期走下去的人，往往不是最聪明的那个，而是最懂得平衡的那个。</p>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  本指南综合多方公开来源整理，仅供参考，不构成职业建议。国企政策持续调整，请结合具体单位实情判断。
+</div>
+
+</body>
+</html>
